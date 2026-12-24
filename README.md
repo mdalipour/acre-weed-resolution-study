@@ -9,14 +9,16 @@ Code and logs for the paper "What limits dense weed detection in maize and bean 
 ## Files
 | File | Purpose |
 | --- | --- |
-| `worker.py` | Training worker used for the Kaggle runs (augmentation recipes A, B, C, S). |
+| `worker_e3_augmentation.py` | Training worker for the augmentation recipes A, B, C and S (experiment E3). |
+| `innerloss.py` | Inner-CIoU loss patch with a self-test (`innerloss.selftest()`). |
+| `worker_e7_innerloss.py` | Training worker for CIoU against Inner-CIoU (experiment E7); checks on every epoch that the loss was actually used. |
 | `02_paired_bootstrap.ipynb` | Paired image-level bootstrap of checkpoint differences. |
 | `03_bootstrap_and_ensembling.ipynb` | Bootstrap and weighted boxes fusion ensembling. |
 | `04_error_analysis_and_containment.ipynb` | Size, density and IoU error analysis, and the containment check. |
 
 ## Notes
 - The run ledger (47 training runs) is in Appendix A of the paper.
-- Further scripts (Inner-CIoU loss, P2 head, test-time augmentation) will be added.
+- Scripts for the remaining experiments (input size, model size, P2 head, test-time augmentation) were run from Kaggle and Colab notebooks and are not all included here yet.
 
 ## License
 MIT.
